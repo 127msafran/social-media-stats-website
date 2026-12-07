@@ -52,14 +52,14 @@ function chart(data) {
   if (group.length) groups.push(group);
   const grid = Array.from({length:5},(_,i) => {
     const value = min + (max-min)*i/4, level = y(value);
-    return `<line x1="${left}" x2="${width-right}" y1="${level}" y2="${level}" stroke="#dbe5e5" stroke-dasharray="3 4"/><text x="${left-8}" y="${level+4}" text-anchor="end" fill="#48636b" font-size="12">${escape(formatMetric(value,metric))}</text>`;
+    return `<line x1="${left}" x2="${width-right}" y1="${level}" y2="${level}" class="chart-grid"/><text x="${left-8}" y="${level+4}" text-anchor="end" class="chart-label">${escape(formatMetric(value,metric))}</text>`;
   }).join("");
   const lines = groups.map(g => {
     const path = g.map((p,i) => `${i ? "L":"M"}${p.join(" ")}`).join(" ");
-    return `<path d="${path} L${g.at(-1)[0]} ${y(min)} L${g[0][0]} ${y(min)} Z" fill="url(#plot-fill)"/><path d="${path}" fill="none" stroke="#08746f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${g.length===1 ? `<circle cx="${g[0][0]}" cy="${g[0][1]}" r="3" fill="#08746f"/>`:""}`;
+    return `<path d="${path} L${g.at(-1)[0]} ${y(min)} L${g[0][0]} ${y(min)} Z" class="chart-area"/><path d="${path}" class="chart-line"/>${g.length===1 ? `<circle cx="${g[0][0]}" cy="${g[0][1]}" r="3" fill="var(--accent)"/>`:""}`;
   }).join("");
   const source = [...new Set(data.series.filter(r => Number.isFinite(r[metric])).map(r => name(r.provider)))].join(", ");
-  return `<div class="chart-wrap"><svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Daily ${metrics[metric].label.toLowerCase()}</title><desc id="chart-desc">${source} reported ${reported.length} of ${days} days. Values are available in the daily figures table below.</desc><defs><linearGradient id="plot-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#45a6a1" stop-opacity=".26"/><stop offset="100%" stop-color="#45a6a1" stop-opacity=".02"/></linearGradient></defs>${grid}${lines}</svg><div class="chart-axis"><span>${shortDate(points[0].date)}</span><span>${shortDate(points[Math.floor(points.length/2)].date)}</span><span>${shortDate(points.at(-1).date)}</span></div></div>
+  return `<div class="chart-wrap"><svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Daily ${metrics[metric].label.toLowerCase()}</title><desc id="chart-desc">${source} reported ${reported.length} of ${days} days. Values are available in the daily figures table below.</desc>${grid}${lines}</svg><div class="chart-axis"><span>${shortDate(points[0].date)}</span><span>${shortDate(points[Math.floor(points.length/2)].date)}</span><span>${shortDate(points.at(-1).date)}</span></div></div>
   <p class="panel-description">Daily figures from ${source} · ${reported.length}/${days} days reported</p>
   <details class="daily-details"><summary>Daily figures</summary><table><thead><tr><th>Date</th><th>${metrics[metric].label}</th></tr></thead><tbody>${points.map(p=>`<tr><td>${shortDate(p.date)}</td><td>${formatMetric(p.value,metric,false)}</td></tr>`).join("")}</tbody></table></details>`;
 }
