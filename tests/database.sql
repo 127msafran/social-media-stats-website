@@ -1,5 +1,6 @@
 -- Run after the migration in a disposable Postgres database.
 begin;
+set local role service_role;
 do $$
 declare
   first_account uuid;
