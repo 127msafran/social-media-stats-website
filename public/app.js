@@ -104,7 +104,7 @@ function render() {
     else link.removeAttribute("aria-current");
   }
   document.querySelector("#workspace-tag").textContent = demo() ? "Demo workspace" : session ? "Creator workspace":"";
-  document.querySelector("#sidebar-footer").innerHTML = session?.authenticated ? '<button class="button secondary" data-action="logout">Sign out</button>' : "";
+  document.querySelector("#sidebar-footer").innerHTML = '<nav class="legal-links" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>' + (session?.authenticated ? '<button class="button secondary" data-action="logout">Sign out</button>' : "");
   view.innerHTML = (feedback ? notice(feedback) : "") + (active==="connections" ? connections() : overview());
   view.setAttribute("aria-busy",String(!session && !failure || active==="overview" && !failure && !report));
 }
