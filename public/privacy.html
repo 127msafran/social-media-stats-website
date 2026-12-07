@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e38">
+  <meta name="description" content="How Signal Desk handles connected account data and privacy.">
+  <title>Privacy policy · Signal Desk</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Signal Desk overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name">Signal Desk</span></a>
+      <nav class="nav-list" aria-label="Main"><a class="nav-link" href="/">Back to dashboard</a></nav>
+    </aside>
+    <main class="workspace legal-page">
+      <header class="page-heading"><div><p class="eyebrow">Signal Desk</p><h1>Privacy policy</h1><p class="page-description">Last updated December 7, 2026</p></div></header>
+      <div class="legal-content panel">
+        <p>This draft describes how the current Signal Desk website handles information when you connect a social platform. Signal Desk is an early-stage service operated by its project owner.</p>
+        <div class="legal-notice"><strong>Before public launch:</strong> The operator must replace the contact notice below with a monitored privacy email and confirm the policy against the final hosting, retention, and account-deletion setup.</div>
+        <section><h2>Information we handle</h2>
+          <ul>
+            <li><strong>Connected account details:</strong> the platform, account identifier, and display name returned during authorization.</li>
+            <li><strong>Authorization credentials:</strong> access and refresh tokens needed to retrieve the analytics you request. Signal Desk does not receive or store your social-platform password. Stored credentials are encrypted by the application before they are written to Supabase.</li>
+            <li><strong>Analytics:</strong> views, likes, watch time, and estimated revenue where a platform provides them, plus public-video totals where supported. The current version requests reports from the platform APIs when you open the dashboard and does not intentionally save report history.</li>
+            <li><strong>Session and security data:</strong> a random session token in a protected browser cookie and a hash of that token in the database. The session expires after 30 days. A short-lived cookie protects the platform authorization flow.</li>
+          </ul>
+        </section>
+        <section><h2>How we use information</h2><p>We use connected account information and analytics to sign you in, maintain your platform connections, show the dashboard you requested, refresh expired authorization when supported, and protect the service. We do not sell this information or use it for targeted advertising.</p></section>
+        <section><h2>Google API data</h2><p>Use of information received from Google APIs will comply with the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noreferrer">Google API Services User Data Policy</a>, including its Limited Use requirements. Google API data is used to provide the analytics features visible in Signal Desk. We do not use it for advertising, sell it, or use it to build or train generalized machine-learning models. We do not transfer it except as needed to provide the requested feature with your consent, for security, or when required by law.</p></section>
+        <section><h2>Service providers and platform APIs</h2><p>Supabase stores account records, session hashes, channel details, and encrypted authorization credentials. Render hosts the application. The connected platform receives authorization requests and supplies the data you asked to see. These providers process information to operate their services under their own terms and privacy notices.</p></section>
+        <section><h2>Cookies and security</h2><p>The site uses necessary, HTTP-only, same-site cookies for sessions and the short-lived authorization flow. On the public HTTPS site, cookies are marked Secure. The application encrypts stored platform credentials and stores session tokens as hashes. No security measure can guarantee absolute security.</p></section>
+        <section><h2>Retention, revocation, and deletion</h2><p>The current version has no self-service disconnect or account-deletion control. Connected account details and encrypted credentials remain in the database until the operator deletes them. You can revoke Signal Desk’s authorization from the connected platform’s account settings; this stops future authorized access but does not itself remove records already stored here. You may request access or deletion using the privacy contact below.</p></section>
+        <section><h2>Your choices</h2><p>You can choose which platform to connect, avoid connecting an account, revoke access through that platform, and request deletion. The dashboard’s sample workspace is illustrative and does not represent your connected account.</p></section>
+        <section><h2>Changes</h2><p>If the service’s data practices change, this policy will be updated before the new practices are used. The date above shows when this page was last revised.</p></section>
+        <section><h2>Privacy contact</h2><p><strong>Launch requirement:</strong> Add a dedicated, monitored privacy email address here before inviting users to connect real accounts. Do not use this draft as the only route for privacy or deletion requests.</p></section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
