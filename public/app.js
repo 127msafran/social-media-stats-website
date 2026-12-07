@@ -92,7 +92,7 @@ function connections() {
   if (!session) return title + (failure ? notice(failure,true) : notice("Checking available providers…"));
   return title + `<section class="panel connections-panel"><div class="panel-heading"><h2>Your platforms</h2></div><div class="connection-list">${session.providers.map(p => {
     const connected = session.connections.find(c=>c.provider===p.provider);
-    return `<div class="connection-row">${badge(p.provider)}<div class="connection-copy"><strong>${name(p.provider)}</strong><p>${connected ? escape(connected.displayName) : p.enabled ? "Ready to connect" : "Provider setup required"}</p></div>${connected ? '<span class="status">Connected</span>' : `<button class="button secondary" data-connect="${escape(p.provider)}" ${p.enabled ? "" : "disabled"}>${p.enabled?"Connect":"Unavailable"}</button>`}</div>`;
+    return `<div class="connection-row">${badge(p.provider)}<div class="connection-copy"><strong>${name(p.provider)}</strong><p>${connected ? escape(connected.displayName) : p.enabled ? "Ready to connect" : "Provider setup required"}</p></div>${connected ? `<span class="status">Connected</span>${p.enabled ? `<button class="button secondary" data-connect="${escape(p.provider)}">Reconnect</button>` : ""}` : `<button class="button secondary" data-connect="${escape(p.provider)}" ${p.enabled ? "" : "disabled"}>${p.enabled?"Connect":"Unavailable"}</button>`}</div>`;
   }).join("")}</div></section>`;
 }
 function render() {
